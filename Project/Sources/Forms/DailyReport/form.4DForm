@@ -1,0 +1,90 @@
+{
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 595,
+ "windowMinHeight": 420,
+ "windowMaxWidth": 595,
+ "windowMaxHeight": 420,
+ "rightMargin": 0,
+ "bottomMargin": 0,
+ "events": [],
+ "windowTitle": "日次ロス記録",
+ "destination": "detailPrinter",
+ "pages": [
+  {
+   "objects": {}
+  },
+  {
+   "objects": {
+    "titleText": {
+     "type": "text",
+     "class": "appTitle",
+     "top": 30,
+     "left": 40,
+     "width": 515,
+     "height": 36,
+     "text": "食品ロス管理　日次ロス記録"
+    },
+    "dateLine": {
+     "type": "input",
+     "class": "label",
+     "top": 84,
+     "left": 40,
+     "width": 515,
+     "height": 24,
+     "text": "登録日: ",
+     "dataSource": "Form.dateLine",
+     "dataSourceTypeHint": "text",
+     "enterable": false,
+     "borderStyle": "none",
+     "fill": "none"
+    },
+    "registrantLine": {
+     "type": "input",
+     "class": "label",
+     "top": 110,
+     "left": 40,
+     "width": 515,
+     "height": 24,
+     "text": "登録者: ",
+     "dataSource": "Form.registrantLine",
+     "dataSourceTypeHint": "text",
+     "enterable": false,
+     "borderStyle": "none",
+     "fill": "none"
+    },
+    "itemsText": {
+     "type": "input",
+     "top": 150,
+     "left": 40,
+     "width": 515,
+     "height": 200,
+     "text": "",
+     "dataSource": "Form.itemsText",
+     "dataSourceTypeHint": "text",
+     "enterable": false,
+     "borderStyle": "none",
+     "fill": "none"
+    },
+    "totalLine": {
+     "type": "input",
+     "class": "section",
+     "top": 364,
+     "left": 40,
+     "width": 515,
+     "height": 26,
+     "text": "本日のロス合計金額: ",
+     "dataSource": "Form.totalLine",
+     "dataSourceTypeHint": "text",
+     "enterable": false,
+     "borderStyle": "none",
+     "fill": "none"
+    }
+   }
+  }
+ ]
+}

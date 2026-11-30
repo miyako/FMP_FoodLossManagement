@@ -1,0 +1,42 @@
+{
+  "bars": [
+    {
+      "id": 1,
+      "name": "Menu Bar #1",
+      "items": [
+        { "link": 32001 },
+        { "link": 32002 },
+        { "link": 32003 }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "link": 32001,
+      "title": "ファイル",
+      "items": [
+        { "title": "終了", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+      ]
+    },
+    {
+      "link": 32002,
+      "title": "編集",
+      "items": [
+        { "title": "取り消す", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
+        { "title": "(-", "isSeparator": true },
+        { "title": "カット", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
+        { "title": "コピー", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
+        { "title": "ペースト", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
+        { "title": "削除", "action": "clear" },
+        { "title": "すべてを選択", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" }
+      ]
+    },
+    {
+      "link": 32003,
+      "title": "モード",
+      "items": [
+        { "title": "デザイン", "action": "design" }
+      ]
+    }
+  ]
+}

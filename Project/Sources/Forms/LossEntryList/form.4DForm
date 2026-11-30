@@ -1,0 +1,230 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 720,
+  "windowMinHeight": 560,
+  "windowMaxWidth": 720,
+  "windowMaxHeight": 560,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "ロス登録",
+  "method": "method.4dm",
+  "destination": "detailScreen",
+  "pages": [
+    { "objects": {} },
+    {
+      "objects": {
+        "titleText": {
+          "type": "text",
+          "class": "appTitle",
+          "top": 16,
+          "left": 20,
+          "width": 300,
+          "height": 36,
+          "text": "ロス登録"
+        },
+        "lblSearch": {
+          "type": "text",
+          "class": "label",
+          "top": 66,
+          "left": 20,
+          "width": 90,
+          "height": 24,
+          "text": "登録日で検索"
+        },
+        "searchDate": {
+          "type": "input",
+          "dataSource": "Form.searchDate",
+          "dataSourceTypeHint": "date",
+          "top": 62,
+          "left": 120,
+          "width": 130,
+          "height": 26
+        },
+        "btnSearch": {
+          "type": "button",
+          "top": 60,
+          "left": 260,
+          "width": 90,
+          "height": 30,
+          "text": "検索",
+          "method": "ObjectMethods/btnSearch.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnShowAll": {
+          "type": "button",
+          "top": 60,
+          "left": 360,
+          "width": 120,
+          "height": 30,
+          "text": "すべてを表示",
+          "method": "ObjectMethods/btnShowAll.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "lbEntries": {
+          "type": "listbox",
+          "dataSource": "Form.entries",
+          "currentItemSource": "Form.currentEntry",
+          "resizingMode": "legacy",
+          "top": 100,
+          "left": 20,
+          "width": 680,
+          "height": 340,
+          "method": "ObjectMethods/lbEntries.4dm",
+          "events": [
+            "onDoubleClick"
+          ],
+          "columns": [
+            {
+              "name": "colDate",
+              "dataSource": "This.entryDateText",
+              "width": 110,
+              "minWidth": 90,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrDate",
+                "text": "登録日"
+              },
+              "footer": {
+                "name": "ftrDate",
+                "truncateMode": "none"
+              }
+            },
+            {
+              "name": "colWeekday",
+              "dataSource": "This.weekday",
+              "width": 70,
+              "minWidth": 60,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrWeekday",
+                "text": "曜日"
+              },
+              "footer": {
+                "name": "ftrWeekday",
+                "truncateMode": "none"
+              }
+            },
+            {
+              "name": "colCount",
+              "dataSource": "This.itemCountText",
+              "width": 70,
+              "minWidth": 60,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrCount",
+                "text": "件数"
+              },
+              "footer": {
+                "name": "ftrCount",
+                "truncateMode": "none"
+              }
+            },
+            {
+              "name": "colTotal",
+              "dataSource": "This.totalAmountText",
+              "width": 120,
+              "minWidth": 100,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrTotal",
+                "text": "ロス合計金額"
+              },
+              "footer": {
+                "name": "ftrTotal",
+                "truncateMode": "none"
+              }
+            },
+            {
+              "name": "colRegistrant",
+              "dataSource": "This.registrant",
+              "width": 240,
+              "minWidth": 150,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrRegistrant",
+                "text": "登録者"
+              },
+              "footer": {
+                "name": "ftrRegistrant",
+                "truncateMode": "none"
+              }
+            }
+          ],
+          "listboxType": "collection"
+        },
+        "btnNew": {
+          "type": "button",
+          "class": "primary",
+          "style": "flat",
+          "top": 460,
+          "left": 20,
+          "width": 120,
+          "height": 36,
+          "text": "新規登録",
+          "method": "ObjectMethods/btnNew.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnPdf": {
+          "type": "button",
+          "top": 460,
+          "left": 150,
+          "width": 120,
+          "height": 36,
+          "text": "PDF出力",
+          "method": "ObjectMethods/btnPdf.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDelete": {
+          "type": "button",
+          "top": 460,
+          "left": 280,
+          "width": 100,
+          "height": 36,
+          "text": "削除",
+          "method": "ObjectMethods/btnDelete.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnClose": {
+          "type": "button",
+          "top": 460,
+          "left": 600,
+          "width": 100,
+          "height": 36,
+          "text": "閉じる",
+          "action": "cancel"
+        },
+        "statusText": {
+          "type": "input",
+          "dataSource": "Form.statusText",
+          "dataSourceTypeHint": "text",
+          "class": "status",
+          "top": 516,
+          "left": 20,
+          "width": 680,
+          "height": 20,
+          "enterable": false,
+          "borderStyle": "none",
+          "hideFocusRing": true
+        }
+      }
+    }
+  ]
+}
