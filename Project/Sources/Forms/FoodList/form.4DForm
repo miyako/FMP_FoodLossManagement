@@ -1,245 +1,249 @@
 {
-  "$4d": {
-    "version": "1",
-    "kind": "form"
+ "$4d": {
+  "version": "1",
+  "kind": "form"
+ },
+ "windowSizingX": "fixed",
+ "windowSizingY": "fixed",
+ "windowMinWidth": 720,
+ "windowMinHeight": 560,
+ "windowMaxWidth": 720,
+ "windowMaxHeight": 560,
+ "rightMargin": 20,
+ "bottomMargin": 24,
+ "events": [
+  "onLoad"
+ ],
+ "windowTitle": "食品マスタ",
+ "method": "method.4dm",
+ "destination": "detailScreen",
+ "pages": [
+  {
+   "objects": {}
   },
-  "windowSizingX": "fixed",
-  "windowSizingY": "fixed",
-  "windowMinWidth": 720,
-  "windowMinHeight": 560,
-  "windowMaxWidth": 720,
-  "windowMaxHeight": 560,
-  "rightMargin": 0,
-  "bottomMargin": 0,
-  "events": [
-    "onLoad"
-  ],
-  "windowTitle": "食品マスタ",
-  "method": "method.4dm",
-  "destination": "detailScreen",
-  "pages": [
-    { "objects": {} },
-    {
-      "objects": {
-        "titleText": {
-          "type": "text",
-          "class": "appTitle",
-          "top": 16,
-          "left": 20,
-          "width": 300,
-          "height": 36,
-          "text": "食品マスタ"
-        },
-        "lblSearch": {
-          "type": "text",
-          "class": "label",
-          "top": 66,
-          "left": 20,
-          "width": 80,
-          "height": 24,
-          "text": "食品名で検索"
-        },
-        "searchText": {
-          "type": "input",
-          "dataSource": "Form.searchText",
-          "dataSourceTypeHint": "text",
-          "top": 62,
-          "left": 110,
-          "width": 160,
-          "height": 26
-        },
-        "btnSearch": {
-          "type": "button",
-          "top": 60,
-          "left": 280,
-          "width": 90,
-          "height": 30,
-          "text": "検索",
-          "method": "ObjectMethods/btnSearch.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "btnShowAll": {
-          "type": "button",
-          "top": 60,
-          "left": 380,
-          "width": 120,
-          "height": 30,
-          "text": "すべてを表示",
-          "method": "ObjectMethods/btnShowAll.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "lbFoods": {
-          "type": "listbox",
-          "dataSource": "Form.foods",
-          "currentItemSource": "Form.currentFood",
-          "resizingMode": "legacy",
-          "top": 100,
-          "left": 20,
-          "width": 680,
-          "height": 340,
-          "method": "ObjectMethods/lbFoods.4dm",
-          "events": [
-            "onDoubleClick"
-          ],
-          "columns": [
-            {
-              "name": "colName",
-              "dataSource": "This.foodName",
-              "width": 180,
-              "minWidth": 120,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrName",
-                "text": "食品名"
-              },
-              "footer": {
-                "name": "ftrName",
-                "truncateMode": "none"
-              }
-            },
-            {
-              "name": "colCategory",
-              "dataSource": "This.categoryLabel",
-              "width": 80,
-              "minWidth": 60,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrCategory",
-                "text": "カテゴリ"
-              },
-              "footer": {
-                "name": "ftrCategory",
-                "truncateMode": "none"
-              }
-            },
-            {
-              "name": "colPrice",
-              "dataSource": "This.priceText",
-              "width": 90,
-              "minWidth": 70,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrPrice",
-                "text": "金額"
-              },
-              "footer": {
-                "name": "ftrPrice",
-                "truncateMode": "none"
-              }
-            },
-            {
-              "name": "colQuantity",
-              "dataSource": "This.quantityText",
-              "width": 90,
-              "minWidth": 70,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrQuantity",
-                "text": "重量"
-              },
-              "footer": {
-                "name": "ftrQuantity",
-                "truncateMode": "none"
-              }
-            },
-            {
-              "name": "colUnit",
-              "dataSource": "This.unit",
-              "width": 50,
-              "minWidth": 40,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrUnit",
-                "text": "単位"
-              },
-              "footer": {
-                "name": "ftrUnit",
-                "truncateMode": "none"
-              }
-            },
-            {
-              "name": "colLife",
-              "dataSource": "This.shelfLife",
-              "width": 140,
-              "minWidth": 100,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrLife",
-                "text": "消費期限"
-              },
-              "footer": {
-                "name": "ftrLife",
-                "truncateMode": "none"
-              }
-            }
-          ],
-          "listboxType": "collection"
-        },
-        "btnNew": {
-          "type": "button",
-          "class": "primary",
-          "style": "flat",
-          "top": 460,
-          "left": 20,
-          "width": 120,
-          "height": 36,
-          "text": "新規",
-          "method": "ObjectMethods/btnNew.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "btnEdit": {
-          "type": "button",
-          "top": 460,
-          "left": 150,
-          "width": 100,
-          "height": 36,
-          "text": "編集",
-          "method": "ObjectMethods/btnEdit.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "btnDelete": {
-          "type": "button",
-          "top": 460,
-          "left": 260,
-          "width": 100,
-          "height": 36,
-          "text": "削除",
-          "method": "ObjectMethods/btnDelete.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "btnClose": {
-          "type": "button",
-          "top": 460,
-          "left": 600,
-          "width": 100,
-          "height": 36,
-          "text": "閉じる",
-          "action": "cancel"
-        },
-        "statusText": {
-          "type": "input",
-          "dataSource": "Form.statusText",
-          "dataSourceTypeHint": "text",
-          "class": "status",
-          "top": 516,
-          "left": 20,
-          "width": 680,
-          "height": 20,
-          "enterable": false,
-          "borderStyle": "none",
-          "hideFocusRing": true
-        }
+  {
+   "objects": {
+    "titleText": {
+     "type": "text",
+     "class": "appTitle",
+     "top": 16,
+     "left": 20,
+     "width": 300,
+     "height": 36,
+     "text": "食品マスタ"
+    },
+    "lblSearch": {
+     "type": "text",
+     "class": "label",
+     "top": 66,
+     "left": 20,
+     "width": 80,
+     "height": 24,
+     "text": "食品名で検索"
+    },
+    "searchText": {
+     "type": "input",
+     "dataSource": "Form.searchText",
+     "dataSourceTypeHint": "text",
+     "top": 62,
+     "left": 110,
+     "width": 160,
+     "height": 26
+    },
+    "btnSearch": {
+     "type": "button",
+     "top": 60,
+     "left": 280,
+     "width": 90,
+     "height": 30,
+     "text": "検索",
+     "method": "ObjectMethods/btnSearch.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnShowAll": {
+     "type": "button",
+     "top": 60,
+     "left": 380,
+     "width": 120,
+     "height": 30,
+     "text": "すべてを表示",
+     "method": "ObjectMethods/btnShowAll.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "lbFoods": {
+     "type": "listbox",
+     "dataSource": "Form.foods",
+     "currentItemSource": "Form.currentFood",
+     "resizingMode": "legacy",
+     "top": 100,
+     "left": 20,
+     "width": 680,
+     "height": 340,
+     "method": "ObjectMethods/lbFoods.4dm",
+     "events": [
+      "onDoubleClick",
+      "onSelectionChange",
+      "onClick"
+     ],
+     "columns": [
+      {
+       "name": "colName",
+       "dataSource": "This.foodName",
+       "width": 180,
+       "minWidth": 120,
+       "truncateMode": "none",
+       "header": {
+        "name": "hdrName",
+        "text": "食品名"
+       },
+       "footer": {
+        "name": "ftrName",
+        "truncateMode": "none"
+       }
+      },
+      {
+       "name": "colCategory",
+       "dataSource": "This.categoryLabel",
+       "width": 80,
+       "minWidth": 60,
+       "truncateMode": "none",
+       "header": {
+        "name": "hdrCategory",
+        "text": "カテゴリ"
+       },
+       "footer": {
+        "name": "ftrCategory",
+        "truncateMode": "none"
+       }
+      },
+      {
+       "name": "colPrice",
+       "dataSource": "This.priceText",
+       "width": 90,
+       "minWidth": 70,
+       "truncateMode": "none",
+       "header": {
+        "name": "hdrPrice",
+        "text": "金額"
+       },
+       "footer": {
+        "name": "ftrPrice",
+        "truncateMode": "none"
+       }
+      },
+      {
+       "name": "colQuantity",
+       "dataSource": "This.quantityText",
+       "width": 90,
+       "minWidth": 70,
+       "truncateMode": "none",
+       "header": {
+        "name": "hdrQuantity",
+        "text": "重量"
+       },
+       "footer": {
+        "name": "ftrQuantity",
+        "truncateMode": "none"
+       }
+      },
+      {
+       "name": "colUnit",
+       "dataSource": "This.unit",
+       "width": 50,
+       "minWidth": 40,
+       "truncateMode": "none",
+       "header": {
+        "name": "hdrUnit",
+        "text": "単位"
+       },
+       "footer": {
+        "name": "ftrUnit",
+        "truncateMode": "none"
+       }
+      },
+      {
+       "name": "colLife",
+       "dataSource": "This.shelfLife",
+       "width": 140,
+       "minWidth": 100,
+       "truncateMode": "none",
+       "header": {
+        "name": "hdrLife",
+        "text": "消費期限"
+       },
+       "footer": {
+        "name": "ftrLife",
+        "truncateMode": "none"
+       }
       }
+     ],
+     "listboxType": "collection"
+    },
+    "btnNew": {
+     "type": "button",
+     "class": "primary",
+     "style": "flat",
+     "top": 460,
+     "left": 20,
+     "width": 120,
+     "height": 36,
+     "text": "新規",
+     "method": "ObjectMethods/btnNew.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnEdit": {
+     "type": "button",
+     "top": 460,
+     "left": 150,
+     "width": 100,
+     "height": 36,
+     "text": "編集",
+     "method": "ObjectMethods/btnEdit.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnDelete": {
+     "type": "button",
+     "top": 460,
+     "left": 260,
+     "width": 100,
+     "height": 36,
+     "text": "削除",
+     "method": "ObjectMethods/btnDelete.4dm",
+     "events": [
+      "onClick"
+     ]
+    },
+    "btnClose": {
+     "type": "button",
+     "top": 460,
+     "left": 600,
+     "width": 100,
+     "height": 36,
+     "text": "閉じる",
+     "action": "cancel"
+    },
+    "statusText": {
+     "type": "input",
+     "dataSource": "Form.statusText",
+     "dataSourceTypeHint": "text",
+     "class": "status",
+     "top": 516,
+     "left": 20,
+     "width": 680,
+     "height": 20,
+     "enterable": false,
+     "borderStyle": "none",
+     "hideFocusRing": true
     }
-  ]
+   }
+  }
+ ]
 }

@@ -18,3 +18,5 @@ For each ($e; $selection.orderBy("entryDate desc"))
 End for each
 Form.currentEntry:=Null
 Form.statusText:=String(Form.entries.length)+"件"
+OBJECT SET ENABLED(*; "btnPdf"; False)  // reloaded list has no selection
+OBJECT SET ENABLED(*; "btnDelete"; False)

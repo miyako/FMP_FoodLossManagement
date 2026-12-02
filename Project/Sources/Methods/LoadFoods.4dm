@@ -19,3 +19,5 @@ For each ($f; $selection.orderBy("foodName"))
 End for each
 Form.currentFood:=Null
 Form.statusText:=String(Form.foods.length)+"件"
+OBJECT SET ENABLED(*; "btnEdit"; False)  // reloaded list has no selection
+OBJECT SET ENABLED(*; "btnDelete"; False)

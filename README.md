@@ -85,6 +85,19 @@ matching the original's screenshot).
 - **Styling via classes.** `styleSheets.css` classes (appTitle, bigValue,
   …) with `@media (prefers-color-scheme: dark)` overrides; no background
   rectangles, so dark mode stays readable.
+- **Selection-dependent buttons are disabled, not alerting.** PDF出力 and
+  削除 in the ロス登録 list (編集 and 削除 in the 食品マスタ list) start
+  disabled and are toggled by the listbox's On Selection Change **and**
+  On Clicked handlers; every list reload disables them again. The Null
+  guards in the object methods stay as a safety net.
+- **Form margins are declared with `rightMargin`/`bottomMargin`.** With both
+  at 0 the form canvas shrinks to the rightmost/bottommost object, so edge
+  buttons touch the window frame (the user-visible "buttons touch the
+  right/bottom" report). Every screen form now declares 20/24 (26 for
+  FoodDetail); the same values as the intended `windowMinWidth/Height`,
+  which 4D ignores for fixed-size forms — an explicit top-level
+  `width`/`height` was ignored too (the window still opened at the object
+  extent).
 
 ## Running
 
