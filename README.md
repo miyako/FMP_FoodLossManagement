@@ -142,6 +142,16 @@ Things that cost time during this port, in the hope they save some next time:
     last page inside `OPEN PRINTING JOB` (it prints a blank page).
 13. **`Folder(fk desktop folder)`** — the constant is `fk desktop folder`,
     not `fk desktop` (error 59 otherwise).
+14. **`OPEN URL` silently ignores paths containing non-ASCII characters.**
+    `ロス登録_20230816.pdf` was written to the Desktop but no viewer opened —
+    no error, nothing in any log; `lsof` showed no process holding the file.
+    `SHOW ON DISK` with a POSIX path fails the same way (classic command:
+    pass `File(...).platformPath`, and it only engages QuickLook). The fix
+    hands the file to the OS opener: `4D.SystemWorker.new("/usr/bin/open \""+
+    $path+"\"")` on macOS (`cmd /c start "" "<path>"` on Windows) — the PDF
+    then opens in Preview. Diagnosing took a GUI run with file-based logging:
+    `LOG EVENT` output is invisible from a full 4D launch, so test methods
+    append step markers to a file instead.
 
 ## Screenshots
 

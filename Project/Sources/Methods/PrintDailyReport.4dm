@@ -11,7 +11,6 @@ If ($entity=Null)
 	return
 End if
 
-LOG EVENT(Into system standard outputs; "PR A"; Information message)
 $form:=New object()
 $form.dateLine:="登録日: "+Replace string(Substring(String($entity.entryDate; ISO date); 1; 10); "-"; "/")+" ("+$entity.weekday+")"
 $form.registrantLine:="登録者: "+$entity.registrant
@@ -32,13 +31,8 @@ For each ($item; $entity.lossItems.orderBy("ID"))
 End for each
 $form.totalLine:="本日のロス合計金額: "+String($entity.totalAmount)+"円"
 
-LOG EVENT(Into system standard outputs; "PR B"; Information message)
 FORM GET PROPERTIES("DailyReport"; $width; $height; $pages)
-LOG EVENT(Into system standard outputs; "PR C"; Information message)
 SET PRINT OPTION(Destination option; 3; $pdfPath)
-LOG EVENT(Into system standard outputs; "PR D"; Information message)
 OPEN PRINTING JOB
-LOG EVENT(Into system standard outputs; "PR E"; Information message)
 $printed:=Print form("DailyReport"; $form; 0; $height)
-LOG EVENT(Into system standard outputs; "PR F"; Information message)
 CLOSE PRINTING JOB
